@@ -14,7 +14,7 @@
 
 ## 🏢 Sobre el Proyecto y la Empresa Modelo (`Kora`)
 
-Este repositorio reúne la documentación técnica, topología y respaldos de configuración del proyecto final de **Conmutación y Enrutamiento (TI-203)** en el **ITLA** (Grupo `LUNES-4-ANEL`)[cite: 1, 14].
+Este repositorio reúne la documentación técnica, topología y respaldos de configuración del proyecto final de **Conmutación y Enrutamiento (TI-203)** (Grupo 4`Lunes 2-6 | Prof: Onel Pelegrino`).
 
 Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una empresa dominicana ficticia dedicada a las ventas multicanal y atención al cliente. El diseño interconecta de forma segura y redundante su sede central en **Santo Domingo (HQ)** con las sucursales de **Santiago** y **La Romana**.
 
