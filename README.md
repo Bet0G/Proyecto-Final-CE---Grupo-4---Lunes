@@ -30,3 +30,15 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | Oscar E. Valois | 2025-2266 | ------ |
 | Ian Daliel Ventura | 2025-0672 | ----- |
 | Robert A. Reyes Maldonado | 2025-0807 | ---- |
+
+
+
+## 🗺️ Topología de Referencia (Estructura)
+
+![Topología de Referencia](./assets/topologia_final.png)
+
+* **Perímetro / ISP:** `R-ISP` con enlaces seriales hacia `R-HQ`, `R-STI` y `R-ROM`.
+* **Enlaces WAN:** `Tunnel0` (`R-HQ` ↔ `R-STI`) y `Tunnel1` (`R-HQ` ↔ `R-ROM`) sobre GRE/IPsec.
+* **Santo Domingo (HQ):** `R-HQ` → `DSW1-HQ` y `DSW2-HQ` (`Po1` LACP + HSRP) → `ASW1-A` a `ASW6-A` y Centro de Datos (`SW-DC1` / `SW-DC2` con `Po2` LACP).
+* **Santiago:** `R-STI` → `DSW1-STI` y `DSW2-STI` (`Po1` LACP + HSRP) → `ASW1-STI` a `ASW4-STI`.
+* **La Romana:** `R-ROM` → `SW1-ROM` (Trunk 802.1Q) → `ASW1-ROM` y `ASW2-ROM`.
