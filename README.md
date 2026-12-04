@@ -1,1 +1,1 @@
-![Banner](https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,50:1E3A8A,100:0284C7&height=150&section=header&text=GRUPO%20LUNES-4-ANEL&fontSize=36&fontColor=ffffff&animation=twinkling&fontAlignY=42&desc=Proyecto%20Final%20ENSA%20%7C%20Red%20Empresarial%20Multisede&descAlignY=66)
+![Header](https://capsule-render.vercel.app/api?type=waving&color=0:023E8A,100:0096C7&height=180&section=header&text=LUNES-4-ANEL&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Proyecto%20Final%20ENSA%20-%20Red%20Empresarial%20Multisede&descAlignY=60)
