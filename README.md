@@ -25,7 +25,7 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | Integrante | Matrícula | Área Técnica Principal |
 | :--- | :---: | :--- |
 | Anel Mejia | 2025-2378 | Gestión ágil, integración general y troubleshooting |
-| Sergio E. Cabral Prez | 2025-2343 | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
+| Sergio E. Cabral | 2025-2343 | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
 | Alberto Lorenzo Martinez | 2024-1253 | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
 | Oscar E. Valois | 2025-2266 | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
 | Ian Daliel Ventura | 2025-0672 | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
