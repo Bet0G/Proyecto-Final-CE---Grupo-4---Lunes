@@ -1,1 +1,1 @@
-![Header](https://capsule-render.vercel.app/api?type=waving&color=0:023E8A,100:0096C7&height=180&section=header&text=LUNES-4-ANEL&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Proyecto%20Final%20ENSA%20-%20Red%20Empresarial%20Multisede&descAlignY=60)
+![Header](https://capsule-render.vercel.app/api?type=waving&color=0:023E8A,100:0096C7&height=180&section=header&text=Kora&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Proyecto%20final%20TI-203%20-%20Grupo%204&descFontSize=18&descAlignY=60)
