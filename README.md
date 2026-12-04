@@ -1,1 +1,1 @@
-![Header](https://capsule-render.vercel.app/api?type=waving&color=0:023E8A,100:0096C7&height=180&section=header&text=LUNES-4-ANEL&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Proyecto%20Final%20ENSA%20-%20Red%20Empresarial%20Multisede&descAlignY=60)
+![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3000&pause=900&color=00F5D4&background=0D1117&center=true&vCenter=true&width=760&lines=GRUPO+LUNES-4-ANEL+%7C+ITLA+TI-203;RED+EMPRESARIAL+MULTISEDE+%7C+ENSA;SANTO+DOMINGO+%7C+SANTIAGO+%7C+LA+ROMANA)
