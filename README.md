@@ -20,12 +20,12 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 
 ---
 
-## 👥 Equipo de Trabajo (Scrum Team)
+## 👥 Equipo de Trabajo
 
 | Integrante | Matrícula | Área Técnica Principal |
-| :--- | :--- | :--- | :--- |
-| `[Anel]` | `[202X-XXXX]` | Gestión ágil, integración general y troubleshooting |
-| `[Sergio]` | `[202X-XXXX]` | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
-| `[Robert]` | `[202X-XXXX]` | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
-| `[Alberto]` | `[202X-XXXX]` | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
-| `[Ian]` | `[202X-XXXX]` | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
+| :--- | :--- | :--- |
+| `[Nombre 1]` | `[202X-XXXX]` | Gestión ágil, integración general y troubleshooting |
+| `[Nombre 2]` | `[202X-XXXX]` | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
+| `[Nombre 3]` | `[202X-XXXX]` | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
+| `[Nombre 4]` | `[202X-XXXX]` | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
+| `[Nombre 5]` | `[202X-XXXX]` | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
