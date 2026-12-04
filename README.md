@@ -22,10 +22,10 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 
 ## 👥 Equipo de Trabajo (Scrum Team)
 
-| Rol | Integrante | Matrícula | Área Técnica Principal |
+| Integrante | Matrícula | Área Técnica Principal |
 | :--- | :--- | :--- | :--- |
-| **Scrum Master & Integración** | `[Nombre 1]` | `[202X-XXXX]` | Gestión ágil, integración general y troubleshooting |
-| **Arquitecto de Red** | `[Nombre 2]` | `[202X-XXXX]` | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
-| **Ing. de Enrutamiento y WAN** | `[Nombre 3]` | `[202X-XXXX]` | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
-| **Ing. de Seguridad** | `[Nombre 4]` | `[202X-XXXX]` | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
-| **Ing. de Servicios y Ops** | `[Nombre 5]` | `[202X-XXXX]` | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
+| `[Anel]` | `[202X-XXXX]` | Gestión ágil, integración general y troubleshooting |
+| `[Sergio]` | `[202X-XXXX]` | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
+| `[Robert]` | `[202X-XXXX]` | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
+| `[Alberto]` | `[202X-XXXX]` | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
+| `[Ian]` | `[202X-XXXX]` | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
