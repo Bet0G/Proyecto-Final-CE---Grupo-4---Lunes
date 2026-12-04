@@ -9,3 +9,23 @@
 ![Servicios](https://img.shields.io/badge/Servicios-AAA%20%7C%20NAT%2FPAT%20%7C%20QoS-0369A1?style=for-the-badge)
 
 </div>
+
+---
+
+## 🏢 Sobre el Proyecto y la Empresa Modelo (`Kora`)
+
+Este repositorio reúne la documentación técnica, topología y respaldos de configuración del proyecto final de **Conmutación y Enrutamiento (TI-203)** en el **ITLA** (Grupo `LUNES-4-ANEL`).
+
+Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una empresa dominicana ficticia dedicada a las ventas multicanal y atención al cliente. El diseño interconecta de forma segura y redundante su sede central en **Santo Domingo (HQ)** con las sucursales de **Santiago** y **La Romana**, proyectando un crecimiento operativo del 40 % a 5 años.
+
+---
+
+## 👥 Equipo de Trabajo (Scrum Team)
+
+| Rol | Integrante | Matrícula | Área Técnica Principal |
+| :--- | :--- | :--- | :--- |
+| **Scrum Master & Integración** | `[Nombre 1]` | `[202X-XXXX]` | Gestión ágil, integración general y troubleshooting |
+| **Arquitecto de Red** | `[Nombre 2]` | `[202X-XXXX]` | Plan VLSM, VLANs, Trunks 802.1Q, LACP, Rapid PVST+ y HSRP |
+| **Ing. de Enrutamiento y WAN** | `[Nombre 3]` | `[202X-XXXX]` | OSPFv2 Multiárea, NAT/PAT, salida a Internet y GRE/IPsec |
+| **Ing. de Seguridad** | `[Nombre 4]` | `[202X-XXXX]` | Endurecimiento, SSHv2, AAA/RADIUS, seguridad Capa 2 y ACLs |
+| **Ing. de Servicios y Ops** | `[Nombre 5]` | `[202X-XXXX]` | DNS, DHCP, Web, Correo, NTP, Syslog, SNMP, TFTP y QoS |
