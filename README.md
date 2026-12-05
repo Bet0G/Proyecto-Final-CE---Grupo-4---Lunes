@@ -20,8 +20,10 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 
 ---
 
-|*   **Bloque de Red Privada Principal:** `172.16.0.0/16` *(Referencia de resumen del proyecto, subneteada vía VLSM para las sedes de HQ, Santiago y La Romana)*
-*   **Bloque de Red Pública (ISP):** `131.0.0.0/27`|
+---
+*   **Bloque de Red Privada Principal:** `172.16.0.0/16` *(Referencia de resumen del proyecto, subneteada vía VLSM para las sedes de HQ, Santiago y La Romana)*
+*   **Bloque de Red Pública (ISP):** `131.0.0.0/27`
+---
 
 ---
 ---
