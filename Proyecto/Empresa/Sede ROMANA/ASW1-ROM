@@ -1,6 +1,6 @@
 enable
 configure terminal
-hostname ASW1-ROM
+hostname ASW2-ROM
 no ip domain-lookup
 service password-encryption
 enable secret EnsaEnable2026
@@ -61,7 +61,7 @@ vlan 999
 
 spanning-tree mode rapid-pvst
 
-interface Ethernet0/1
+interface Ethernet0/2
  description TRUNK-HACIA-SW1-ROM
  switchport trunk encapsulation dot1q
  switchport mode trunk
@@ -74,9 +74,9 @@ interface Ethernet0/1
  exit
 
 interface Ethernet0/0
- description PC37-OFICINA-GENERAL
+ description PC36-TI
  switchport mode access
- switchport access vlan 10
+ switchport access vlan 30
  switchport nonegotiate
  switchport port-security
  switchport port-security maximum 1
@@ -89,10 +89,10 @@ interface Ethernet0/0
  no shutdown
  exit
 
-interface Ethernet0/2
- description PC34-VENTAS
+interface Ethernet0/1
+ description PC35-OFICINA-GENERAL
  switchport mode access
- switchport access vlan 20
+ switchport access vlan 10
  switchport nonegotiate
  switchport port-security
  switchport port-security maximum 1
@@ -115,7 +115,7 @@ interface Ethernet0/3
 
 interface Vlan99
  description ADMINISTRACION
- ip address 172.16.49.163 255.255.255.240
+ ip address 172.16.49.164 255.255.255.240
  no shutdown
  exit
 
