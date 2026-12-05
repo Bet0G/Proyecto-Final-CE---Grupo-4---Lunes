@@ -19,13 +19,8 @@ Este repositorio reúne la documentación técnica, topología, estructura y tod
 Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una empresa dominicana ficticia dedicada a las ventas multicanal y atención al cliente. El diseño interconecta de forma segura y redundante su sede central en **Santo Domingo (HQ)** con las sucursales de **Santiago** y **La Romana**.
 
 ---
-
----
 *   **Bloque de Red Privada Principal:** `172.16.0.0/16` *(Referencia de resumen del proyecto, subneteada vía VLSM para las sedes de HQ, Santiago y La Romana)*
 *   **Bloque de Red Pública (ISP):** `131.0.0.0/27`
----
-
----
 ---
 
 ## 👥 Equipo de Trabajo
