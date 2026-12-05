@@ -7,21 +7,21 @@ enable secret EnsaEnable2026
 banner motd #ACCESO EXCLUSIVO A PERSONAL AUTORIZADO#
 ip domain-name kora.com.do
 username admin privilege 15 secret EnsaAdmin2026
-!
+
 crypto key generate rsa general-keys modulus 2048
 ip ssh version 2
 ip ssh time-out 60
 ip ssh authentication-retries 3
-!
+
 aaa new-model
 aaa authentication login default local
-!
+
 line console 0
  login authentication default
  exec-timeout 5 0
  logging synchronous
  exit
-!
+
 ip access-list standard ACL-VTY
  permit 172.16.49.128 0.0.0.31
  permit 172.16.49.160 0.0.0.15
@@ -31,7 +31,7 @@ ip access-list standard ACL-VTY
  permit 172.16.47.0 0.0.0.31
  deny any log
  exit
-!
+
 line vty 0 15
  login authentication default
  transport input ssh
@@ -39,7 +39,7 @@ line vty 0 15
  exec-timeout 5 0
  logging synchronous
  exit
-!
+
 vlan 10
  name OFICINA_GENERAL
  exit
@@ -58,9 +58,9 @@ vlan 666
 vlan 999
  name NATIVA
  exit
-!
+
 spanning-tree mode rapid-pvst
-!
+
 interface Ethernet0/1
  description TRUNK-HACIA-SW1-ROM
  switchport trunk encapsulation dot1q
@@ -72,7 +72,7 @@ interface Ethernet0/1
  ip arp inspection trust
  no shutdown
  exit
-!
+
 interface Ethernet0/0
  description PC37-OFICINA-GENERAL
  switchport mode access
@@ -88,7 +88,7 @@ interface Ethernet0/0
  ip arp inspection limit rate 15
  no shutdown
  exit
-!
+
 interface Ethernet0/2
  description PC34-VENTAS
  switchport mode access
@@ -104,7 +104,7 @@ interface Ethernet0/2
  ip arp inspection limit rate 15
  no shutdown
  exit
-!
+
 interface Ethernet0/3
  description PUERTO-SIN-USO
  switchport mode access
@@ -112,20 +112,20 @@ interface Ethernet0/3
  switchport nonegotiate
  shutdown
  exit
-!
+
 interface Vlan99
  description ADMINISTRACION
  ip address 172.16.49.163 255.255.255.240
  no shutdown
  exit
-!
+
 ip default-gateway 172.16.49.161
-!
+
 ip dhcp snooping
 ip dhcp snooping vlan 10,20,30,99
 no ip dhcp snooping information option
 ip arp inspection vlan 10,20,30
-!
+
 cdp run
 lldp run
 clock timezone AST -4 0
@@ -134,15 +134,15 @@ ntp server 172.16.25.15
 logging host 172.16.25.15
 logging trap informational
 logging source-interface Vlan99
-!
+
 ip access-list standard ACL-SNMP
  permit host 172.16.25.15
  deny any
  exit
-!
+
 snmp-server community EnsaMonitor2026 RO ACL-SNMP
 snmp-server location LA-ROMANA
 snmp-server host 172.16.25.15 version 2c EnsaMonitor2026
-!
+
 end
 write memory
