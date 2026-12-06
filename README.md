@@ -37,7 +37,7 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
 | Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
 | Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
-
+---
 
 
 
