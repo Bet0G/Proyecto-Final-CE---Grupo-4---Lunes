@@ -6,7 +6,7 @@
 ![Enrutamiento](https://img.shields.io/badge/OSPFv2-Multi%C3%A1rea-0D9488?style=for-the-badge)
 ![Redundancia](https://img.shields.io/badge/HSRP%20v2_%7C_LACP-Rapid%20PVST+-2563EB?style=for-the-badge)
 ![Seguridad](https://img.shields.io/badge/VPN-GRE%20sobre%20IPsec-4F46E5?style=for-the-badge)
-![Servicios](https://img.shields.io/badge/Servicios-AAA%20%7C%20NAT%2FPAT%20%7C%20-0369A1?style=for-the-badge)
+![Servicios](https://img.shields.io/badge/Servicios-AAA%20%7C%20NAT%2FPAT%20%7C%200369A1?style=for-the-badge)
 
 </div>
 
