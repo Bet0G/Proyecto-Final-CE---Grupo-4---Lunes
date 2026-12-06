@@ -25,7 +25,7 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | **Red Pública** | `131.0.0.0/27` |
 ---
 <img width="1567" height="853" alt="topologia buena" src="https://github.com/user-attachments/assets/0639ab6e-94e6-44ce-817d-51c83d9bf60d" />
----
+
 
 ## 👥 Equipo de Trabajo
 
@@ -37,7 +37,7 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
 | Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
 | Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
----
+
 
 
 
