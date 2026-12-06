@@ -26,6 +26,7 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 ---
 <img width="1567" height="853" alt="topologia buena" src="https://github.com/user-attachments/assets/0639ab6e-94e6-44ce-817d-51c83d9bf60d" />
 ---
+
 ## 👥 Equipo de Trabajo
 
 | Integrante | Matrícula | Área Técnica Principal |
