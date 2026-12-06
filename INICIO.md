@@ -10,6 +10,17 @@
 
 </div>
 
+## 👥 Equipo de Trabajo
+
+| Integrante | Matrícula | Área Técnica Principal |
+| :--- | :---: | :--- |
+| Anel Mejia | 2025-2378 | Líder del proyecto |
+| Sergio E. Cabral | 2025-2343 |  Diseño de red  |
+| Alberto Lorenzo Martinez | 2024-1253 | Enrutamiento e Internet  |
+| Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
+| Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
+| Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
+
 ---
 
 ## 🏢 Proyecto y Empresa Modelo (`Kora`)
@@ -25,15 +36,3 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 | **Red Pública** | `131.0.0.0/27` |
 ---
 <img width="1567" height="853" alt="topologia buena" src="https://github.com/user-attachments/assets/0639ab6e-94e6-44ce-817d-51c83d9bf60d" />
-
-
-## 👥 Equipo de Trabajo
-
-| Integrante | Matrícula | Área Técnica Principal |
-| :--- | :---: | :--- |
-| Anel Mejia | 2025-2378 | Líder del proyecto |
-| Sergio E. Cabral | 2025-2343 |  Diseño de red  |
-| Alberto Lorenzo Martinez | 2024-1253 | Enrutamiento e Internet  |
-| Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
-| Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
-| Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
