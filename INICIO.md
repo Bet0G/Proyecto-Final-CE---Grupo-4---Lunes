@@ -17,7 +17,7 @@
 | Anel Mejia | 2025-2378 | Líder del proyecto |
 | Sergio E. Cabral | 2025-2343 |  Diseño de red  |
 | Alberto Lorenzo Martinez | 2024-1253 | Enrutamiento e Internet  |
-| Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
+| Oscar E. Valois | 2025-2266 | Servicios y monitoreo |
 | Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
 | Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
 
