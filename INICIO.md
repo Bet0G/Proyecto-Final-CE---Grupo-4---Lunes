@@ -12,7 +12,7 @@
 
 ---
 
-## 🏢 Sobre el Proyecto y la Empresa Modelo (`Kora`)
+## 🏢 Proyecto y Empresa Modelo (`Kora`)
 
 Este repositorio reúne la documentación técnica, topología, estructura y toda configuración del proyecto final de **Conmutación y Enrutamiento (TI-203)** del **Grupo-4** (`Lunes 2-6 | Prof: Onel Pelegrino`).
 
