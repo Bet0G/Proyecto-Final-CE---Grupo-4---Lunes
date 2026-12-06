@@ -29,12 +29,12 @@ Para el escenario de red se toma como modelo a **Kora** (`kora.com.do`), una emp
 
 | Integrante | Matrícula | Área Técnica Principal |
 | :--- | :---: | :--- |
-| Anel Mejia | 2025-2378 | ---------- |
-| Sergio E. Cabral | 2025-2343 | --------- |
-| Alberto Lorenzo Martinez | 2024-1253 | --- |
-| Oscar E. Valois | 2025-2266 | ------ |
-| Ian Daliel Ventura | 2025-0672 | ----- |
-| Robert A. Reyes Maldonado | 2025-0807 | ---- |
+| Anel Mejia | 2025-2378 | Líder del proyecto |
+| Sergio E. Cabral | 2025-2343 |  Diseño de red  |
+| Alberto Lorenzo Martinez | 2024-1253 | Enrutamiento e Internet  |
+| Oscar E. Valois | 2025-2266 | Servicios Y monitoreo |
+| Ian Daliel Ventura | 2025-0672 | Switches y redundancia |
+| Robert A. Reyes Maldonado | 2025-0807 | Seguridad  |
 
 
 
