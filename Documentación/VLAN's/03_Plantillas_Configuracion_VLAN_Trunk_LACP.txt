@@ -1,0 +1,108 @@
+! ============================================================================
+! KORA (kora.com.do) - PLANTILLAS DE CONFIGURACION VLAN, TRONCALES Y LACP
+! Archivo: 03_Plantillas_Configuracion_VLAN_Trunk_LACP.txt
+! ============================================================================
+
+! ----------------------------------------------------------------------------
+! 1. CREACION DE VLANS CORPORATIVAS (Ejemplo Sede Central HQ)
+! ----------------------------------------------------------------------------
+vlan 10
+ name CALL_CENTER
+vlan 15
+ name VOZ
+vlan 20
+ name VENTAS
+vlan 30
+ name ADMINISTRACION
+vlan 40
+ name GERENCIA_RRHH
+vlan 50
+ name TI
+vlan 60
+ name SERVIDORES
+vlan 99
+ name GESTION
+vlan 666
+ name ESTACIONAMIENTO
+vlan 999
+ name NATIVA
+exit
+
+! ----------------------------------------------------------------------------
+! 2. PUERTO DE ACCESO ENDURECIDO (Ejemplo ASW1-A - Call Center VLAN 10)
+! ----------------------------------------------------------------------------
+interface Ethernet0/0
+ description PC_CallCenter_HQ
+ switchport mode access
+ switchport access vlan 10
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+ no shutdown
+
+! ----------------------------------------------------------------------------
+! 3. AISLAMIENTO DE PUERTOS NO UTILIZADOS (VLAN 666)
+! ----------------------------------------------------------------------------
+interface range Ethernet0/3 , Ethernet1/1 - 3
+ description PUERTO_SIN_USO_ESTACIONAMIENTO
+ switchport mode access
+ switchport access vlan 666
+ switchport nonegotiate
+ shutdown
+
+! ----------------------------------------------------------------------------
+! 4. CONFIGURACION ETHERCHANNEL LACP (DSW1-HQ <-> DSW2-HQ)
+! ----------------------------------------------------------------------------
+interface range Ethernet3/1 - 3
+ description ENLACE_LACP_DISTRIBUCION_HQ
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+ no shutdown
+
+interface Port-channel1
+ description TRONCAL_AGREGADO_DSW1_DSW2_HQ
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport mode trunk
+ switchport nonegotiate
+
+! ----------------------------------------------------------------------------
+! 5. ROUTER-ON-A-STICK EN LA ROMANA (R-ROM Subinterfaces 802.1Q)
+! ----------------------------------------------------------------------------
+interface Ethernet0/0
+ description TRONCAL_HACIA_SW1-ROM
+ no ip address
+ no shutdown
+
+interface Ethernet0/0.10
+ description VLAN10_OFICINA_ROM
+ encapsulation dot1Q 10
+ ip address 172.16.48.1 255.255.255.0
+
+interface Ethernet0/0.20
+ description VLAN20_VENTAS_ROM
+ encapsulation dot1Q 20
+ ip address 172.16.49.1 255.255.255.128
+
+interface Ethernet0/0.30
+ description VLAN30_TI_ROM
+ encapsulation dot1Q 30
+ ip address 172.16.49.129 255.255.255.224
+
+interface Ethernet0/0.99
+ description VLAN99_GESTION_ROM
+ encapsulation dot1Q 99
+ ip address 172.16.49.161 255.255.255.240
+
+interface Ethernet0/0.999
+ description VLAN999_NATIVA_ROM
+ encapsulation dot1Q 999 native
