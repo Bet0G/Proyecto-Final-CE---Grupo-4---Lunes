@@ -1,0 +1,329 @@
+DSW1-HQ#show running-config
+Building configuration...
+
+Current configuration : 7041 bytes
+!
+! Last configuration change at 02:03:47 UTC Mon Dec 7 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname DSW1-HQ
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$dNUK$aff.jM7vDe9rSrGjMe3ej/
+!
+username Admin privilege 15 secret 5 $1$EWJa$9FQy984AKDgVvcaJAWjkC0
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name kora.com.do
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,15,20,60 priority 8192
+spanning-tree vlan 30,40,50,99,999 priority 4096
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet0/0
+ no switchport
+ ip address 172.16.31.250 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 EnsaOSPF2026
+ ip ospf network point-to-point
+ ip ospf 1 area 2
+ ip ospf cost 10
+!
+interface Ethernet0/1
+ switchport access vlan 666
+ shutdown
+!
+interface Ethernet0/2
+ switchport access vlan 666
+ shutdown
+!
+interface Ethernet0/3
+ switchport access vlan 666
+ shutdown
+!
+interface Ethernet1/0
+ switchport access vlan 10
+ switchport trunk allowed vlan 10,15,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet1/1
+ switchport access vlan 10
+ switchport trunk allowed vlan 10,15,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet1/2
+ switchport access vlan 20
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet1/3
+ switchport access vlan 60
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet2/0
+ switchport access vlan 50
+ switchport trunk allowed vlan 50,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet2/1
+ switchport access vlan 40
+ switchport trunk allowed vlan 40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet2/2
+ switchport access vlan 30
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface Ethernet2/3
+ switchport access vlan 666
+ switchport trunk encapsulation dot1q
+ shutdown
+!
+interface Ethernet3/0
+!
+interface Ethernet3/1
+ description LACP-HACIA-DSW2-HQ
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet3/2
+ description LACP-HACIA-DSW2-HQ
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet3/3
+ description LACP-HACIA-DSW2-HQ
+ switchport trunk allowed vlan 10,15,20,30,40,50,60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Vlan10
+ ip address 172.16.0.2 255.255.248.0
+ ip access-group ACL-HQ-USUARIOS in
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 10 ip 172.16.0.1
+ standby 10 preempt
+ standby 10 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan15
+ ip address 172.16.8.2 255.255.248.0
+ ip access-group ACL-HQ-USUARIOS in
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 15 ip 172.16.8.1
+ standby 15 preempt
+ standby 15 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan20
+ ip address 172.16.16.2 255.255.252.0
+ ip access-group ACL-HQ-USUARIOS in
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 20 ip 172.16.16.1
+ standby 20 priority 110
+ standby 20 preempt
+ standby 20 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan30
+ ip address 172.16.20.2 255.255.254.0
+ ip access-group ACL-HQ-USUARIOS in
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 30 ip 172.16.20.1
+ standby 30 priority 110
+ standby 30 preempt
+ standby 30 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan40
+ ip address 172.16.22.2 255.255.254.0
+ ip access-group ACL-HQ-USUARIOS in
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 40 ip 172.16.22.1
+ standby 40 preempt
+ standby 40 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan50
+ ip address 172.16.24.2 255.255.255.0
+ ip helper-address 172.16.25.11
+ standby version 2
+ standby 50 ip 172.16.24.1
+ standby 50 preempt
+ standby 50 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan60
+ ip address 172.16.25.2 255.255.255.224
+ standby version 2
+ standby 60 ip 172.16.25.1
+ standby 60 priority 120
+ standby 60 preempt
+ standby 60 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan99
+ ip address 172.16.25.66 255.255.255.192
+ standby version 2
+ standby 99 ip 172.16.25.65
+ standby 99 preempt
+ standby 99 track 1 decrement 30
+ ip ospf 1 area 2
+!
+interface Vlan999
+ no ip address
+!
+router ospf 1
+ router-id 1.1.1.2
+ passive-interface default
+ no passive-interface Ethernet0/0
+!
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh source-interface Vlan99
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+!
+ip access-list extended ACL-HQ-USUARIOS
+ permit udp any eq bootpc any eq bootps
+ deny   ip any 172.16.25.64 0.0.0.63 log
+ deny   ip any 172.16.47.0 0.0.0.31 log
+ permit ip any any
+!
+ip radius source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location SantoDomingo-KORA
+snmp-server contact Departamento-TI
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key KoraRadius2026
+!
+!
+control-plane
+!
+banner motd ^CKORA - ACCESO EXCLUSIVO A PERSONAL AUTORIZADO^C
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+!
+end

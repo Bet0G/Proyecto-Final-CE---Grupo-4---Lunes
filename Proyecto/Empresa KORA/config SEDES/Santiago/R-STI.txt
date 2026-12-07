@@ -1,0 +1,245 @@
+
+Current configuration : 4048 bytes
+!
+! No configuration change since last restart
+!s
+version 15.7
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname R-STI
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$wjpF$bN3MzHXCW3dCuhr4ACJWh/
+!
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+clock timezone AST -4 0
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+no ip domain lookup
+ip domain name kora.com.do
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username Admin privilege 15 secret 5 $1$PFcC$xEeMJw9A8R.oTpjZ3YCqz.
+!
+redundancy
+!
+lldp run
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 14
+crypto isakmp key EnsaVPNSTI2026 address 131.0.0.2
+!
+!
+crypto ipsec transform-set TS-STI esp-aes 256 esp-sha-hmac
+ mode transport
+!
+crypto ipsec profile VPN-STI
+ set transform-set TS-STI
+!
+!
+!
+!
+!
+!
+!
+interface Tunnel0
+ description GRE-IPSEC-HACIA-HQ
+ ip address 172.16.255.2 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 7 132019010A23371A0D76786163
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+ ip ospf cost 10
+ tunnel source Serial1/0
+ tunnel destination 131.0.0.2
+ tunnel protection ipsec profile VPN-STI
+!
+interface Ethernet0/0
+ description ENLACE-HACIA-DSW1-STI-E0/0
+ ip address 172.16.47.249 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 7 032155180720127C685B495741
+ ip ospf network point-to-point
+ ip ospf 1 area 1
+ ip ospf cost 10
+ duplex auto
+!
+interface Ethernet0/1
+ description ENLACE-HACIA-DSW2-STI-E0/1
+ ip address 172.16.47.253 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 7 14321C180D2B191B027A636774
+ ip ospf network point-to-point
+ ip ospf 1 area 1
+ ip ospf cost 10
+ duplex auto
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Serial1/0
+ description WAN-HACIA-R-ISP-S2/0
+ ip address 131.0.0.10 255.255.255.252
+ ip nat outside
+ ip virtual-reassembly in
+ ip ospf 1 area 0
+ serial restart-delay 0
+!
+interface Serial1/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+router ospf 1
+ router-id 2.2.2.0
+ passive-interface default
+ no passive-interface Ethernet0/0
+ no passive-interface Ethernet0/1
+ no passive-interface Tunnel0
+ default-information originate always
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list 1 interface Serial1/0 overload
+ip route 0.0.0.0 0.0.0.0 131.0.0.9
+ip route 131.0.0.2 255.255.255.255 131.0.0.9
+ip ssh time-out 60
+ip ssh version 2
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ deny   any log
+!
+ip radius source-interface Ethernet0/0
+logging host 172.16.25.15
+ipv6 ioam timestamp
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location Santiago-KORA
+snmp-server contact Departamento-TI
+!
+access-list 1 permit 172.16.0.0 0.0.255.255
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key 7 12320A0513390D00233E377A636774
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+banner motd ^CACCESO RESTRINGIDO - KORA^C
+!
+line con 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+end
+

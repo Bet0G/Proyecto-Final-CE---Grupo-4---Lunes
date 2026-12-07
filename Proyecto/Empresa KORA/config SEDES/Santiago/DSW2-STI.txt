@@ -1,0 +1,342 @@
+Current configuration : 7575 bytes
+!
+! Last configuration change at 22:03:29 AST Sun Dec 6 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname DSW2-STI
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$8VsM$M88yXysiMsscndcb93Ock/
+!
+username Admin privilege 15 secret 5 $1$Sv3a$lHhRFC4lLbFkuuI9oMJxi1
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone AST -4 0
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 172.16.32.1 172.16.32.10
+ip dhcp excluded-address 172.16.34.0 172.16.35.254
+ip dhcp excluded-address 172.16.36.1 172.16.36.10
+ip dhcp excluded-address 172.16.38.0 172.16.39.254
+ip dhcp excluded-address 172.16.40.1 172.16.40.10
+ip dhcp excluded-address 172.16.42.0 172.16.43.254
+ip dhcp excluded-address 172.16.44.1 172.16.44.10
+ip dhcp excluded-address 172.16.45.0 172.16.45.254
+ip dhcp excluded-address 172.16.46.1 172.16.46.10
+ip dhcp excluded-address 172.16.46.128 172.16.46.254
+ip dhcp excluded-address 172.16.47.1 172.16.47.10
+ip dhcp excluded-address 172.16.47.21 172.16.47.30
+!
+ip dhcp pool STI-CALL-CENTER
+ network 172.16.32.0 255.255.252.0
+ default-router 172.16.32.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+ip dhcp pool STI-VOZ
+ network 172.16.36.0 255.255.252.0
+ default-router 172.16.36.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+ip dhcp pool STI-VENTAS
+ network 172.16.40.0 255.255.252.0
+ default-router 172.16.40.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+ip dhcp pool STI-ADMINISTRACION
+ network 172.16.44.0 255.255.254.0
+ default-router 172.16.44.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+ip dhcp pool STI-TI
+ network 172.16.46.0 255.255.255.0
+ default-router 172.16.46.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+ip dhcp pool STI-GESTION
+ network 172.16.47.0 255.255.255.224
+ default-router 172.16.47.1
+ dns-server 172.16.25.10
+ domain-name kora.com.do
+ lease 7
+!
+!
+no ip domain-lookup
+ip domain-name kora.com.do
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,40,99,999 priority 20480
+spanning-tree vlan 15 priority 24576
+spanning-tree vlan 20,30 priority 28672
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,15,20,30,40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet0/0
+ switchport access vlan 666
+!
+interface Ethernet0/1
+ no switchport
+ ip address 172.16.47.254 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 7 0969401A182A24222D5E54787D
+ ip ospf network point-to-point
+ ip ospf 1 area 1
+ ip ospf cost 10
+!
+interface Ethernet0/2
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet0/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/0
+ switchport access vlan 10
+ switchport trunk allowed vlan 10,15,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+!
+interface Ethernet1/1
+ switchport access vlan 20
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+!
+interface Ethernet1/2
+ switchport access vlan 30
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+!
+interface Ethernet1/3
+ switchport access vlan 40
+ switchport trunk allowed vlan 40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ spanning-tree guard root
+!
+interface Ethernet2/0
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/1
+ description LACP-HACIA-DSW1-STI
+ switchport trunk allowed vlan 10,15,20,30,40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet2/2
+ description LACP-HACIA-DSW1-STI
+ switchport trunk allowed vlan 10,15,20,30,40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet2/3
+ description LACP-HACIA-DSW1-STI
+ switchport trunk allowed vlan 10,15,20,30,40,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Vlan10
+ ip address 172.16.32.3 255.255.252.0
+ ip access-group ACL-STI-USUARIOS in
+ standby version 2
+ standby 10 ip 172.16.32.1
+ standby 10 priority 110
+ standby 10 preempt
+ standby 10 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan15
+ ip address 172.16.36.3 255.255.252.0
+ ip access-group ACL-STI-USUARIOS in
+ standby version 2
+ standby 15 ip 172.16.36.1
+ standby 15 priority 110
+ standby 15 preempt
+ standby 15 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan20
+ ip address 172.16.40.3 255.255.252.0
+ ip access-group ACL-STI-USUARIOS in
+ standby version 2
+ standby 20 ip 172.16.40.1
+ standby 20 preempt
+ standby 20 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan30
+ ip address 172.16.44.3 255.255.254.0
+ ip access-group ACL-STI-USUARIOS in
+ standby version 2
+ standby 30 ip 172.16.44.1
+ standby 30 preempt
+ standby 30 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan40
+ ip address 172.16.46.3 255.255.255.0
+ standby version 2
+ standby 40 ip 172.16.46.1
+ standby 40 priority 110
+ standby 40 preempt
+ standby 40 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan99
+ ip address 172.16.47.3 255.255.255.224
+ standby version 2
+ standby 99 ip 172.16.47.1
+ standby 99 priority 110
+ standby 99 preempt
+ standby 99 track 1 decrement 30
+ ip ospf 1 area 1
+!
+interface Vlan999
+ no ip address
+!
+router ospf 1
+ router-id 2.2.2.2
+ passive-interface default
+ no passive-interface Ethernet0/1
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+ip ssh time-out 60
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ deny   any log
+!
+ip access-list extended ACL-STI-USUARIOS
+ permit udp any eq bootpc any eq bootps
+ deny   ip any 172.16.47.0 0.0.0.31 log
+ deny   ip any 172.16.25.64 0.0.0.63 log
+ permit ip any any
+!
+ip radius source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location Santiago-KORA
+snmp-server contact Departamento-TI
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key 7 132E18000A3E052E22313B61657045
+!
+!
+control-plane
+!
+banner motd ^CACCESO RESTRINGIDO - KORA^C
+!
+line con 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+!
+end

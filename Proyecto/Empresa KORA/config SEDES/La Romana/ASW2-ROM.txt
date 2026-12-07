@@ -1,0 +1,182 @@
+Building configuration...
+
+
+Current configuration : 3429 bytes
+!
+! Last configuration change at 22:02:53 AST Sun Dec 6 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec localtime
+service password-encryption
+service compress-config
+!
+hostname ASW2-ROM
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$YMxM$jxd0PmIAVKqctWflb.9PQ1
+!
+username admin privilege 15 secret 5 $1$IHCL$vwaen.XyXfbMSy/aeOr191
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone AST -4 0
+!
+!
+!
+!
+!
+no ip routing
+ip arp inspection vlan 10,20,30
+!
+!
+!
+ip dhcp snooping vlan 10,20,30,99
+no ip dhcp snooping information option
+ip dhcp snooping
+no ip domain-lookup
+ip domain-name kora.com.do
+no ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ description PC36-TI
+ switchport access vlan 30
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6815
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 15
+!
+interface Ethernet0/1
+ description PC35-OFICINA-GENERAL
+ switchport access vlan 10
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6814
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 15
+!
+interface Ethernet0/2
+ description TRUNK-HACIA-SW1-ROM
+ switchport trunk allowed vlan 10,20,30,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface Ethernet0/3
+ description PUERTO-SIN-USO
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Vlan99
+ description ADMINISTRACION
+ ip address 172.16.49.164 255.255.255.240
+ no ip route-cache
+!
+ip default-gateway 172.16.49.161
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+ip ssh time-out 60
+ip ssh source-interface Vlan99
+ip ssh version 2
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.49.128 0.0.0.31
+ permit 172.16.49.160 0.0.0.15
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+!
+!
+ip radius source-interface Vlan99
+logging source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community EnsaMonitor2026 RO ACL-SNMP
+snmp-server location LA-ROMANA
+snmp-server host 172.16.25.15 version 2c EnsaMonitor2026
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key 7 047004140E134D4A000C164542595A
+!
+!
+control-plane
+!
+banner motd ^CACCESO EXCLUSIVO A PERSONAL AUTORIZADO^C
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ logging synchronous
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+end
+
+ASW2-ROM#

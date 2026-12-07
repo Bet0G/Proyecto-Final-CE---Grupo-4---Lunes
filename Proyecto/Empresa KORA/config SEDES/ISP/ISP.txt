@@ -1,0 +1,261 @@
+R-ISP#show running-config
+Building configuration...
+
+Current configuration : 3383 bytes
+!
+version 15.7
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+service password-encryption
+!
+hostname R-ISP
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging buffered 16384 informational
+enable secret 5 $1$JKd0$7pZRn6xEaKdBFajOEHOz0.
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+clock timezone AST -4 0
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+no ip domain lookup
+ip domain name kora.com.do
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$jhgp$P.Li7KkX5mauCrm/g3PYT1
+!
+redundancy
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ description INTERNET-SIMULADO
+ ip address 8.8.8.8 255.255.255.255
+ shutdown
+!
+interface Ethernet0/0
+ ip address dhcp
+ no ip proxy-arp
+ ip nat outside
+ ip virtual-reassembly in
+ duplex auto
+!
+interface Ethernet0/1
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Serial1/0
+ description WAN-HACIA-R-HQ-SDO-S1/0
+ bandwidth 64
+ ip address 131.0.0.1 255.255.255.248
+ no ip redirects
+ no ip proxy-arp
+ ip nat inside
+ ip virtual-reassembly in
+ serial restart-delay 0
+ clock rate 64000
+!
+interface Serial1/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial2/0
+ description WAN-HACIA-R-STI-S1/0
+ bandwidth 64
+ ip address 131.0.0.9 255.255.255.252
+ no ip redirects
+ no ip proxy-arp
+ ip nat inside
+ ip virtual-reassembly in
+ serial restart-delay 0
+!
+interface Serial2/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial2/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial2/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial3/0
+ description WAN-HACIA-R-ROM-S1/0
+ bandwidth 64
+ ip address 131.0.0.13 255.255.255.252
+ no ip redirects
+ no ip proxy-arp
+ ip nat inside
+ ip virtual-reassembly in
+ serial restart-delay 0
+ clock rate 64000
+!
+interface Serial3/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial3/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial3/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/0
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial4/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list 1 interface Ethernet0/0 overload
+ip route 131.0.0.3 255.255.255.255 131.0.0.2
+ip ssh time-out 60
+ip ssh version 2
+!
+ip access-list standard ACL-VTY-ISP
+ permit 131.0.0.2
+ permit 131.0.0.10
+ permit 131.0.0.14
+ deny   any log
+!
+ipv6 ioam timestamp
+!
+!
+access-list 1 permit any
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+banner motd ^CKORA - ACCESO EXCLUSIVO A PERSONAL AUTORIZADO^C
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-VTY-ISP in
+ exec-timeout 5 0
+ logging synchronous
+ transport input ssh
+!
+!
+end

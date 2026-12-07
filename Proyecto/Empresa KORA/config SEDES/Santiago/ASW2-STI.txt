@@ -1,0 +1,200 @@
+
+Current configuration : 3902 bytes
+!
+! Last configuration change at 22:03:59 AST Sun Dec 6 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+service compress-config
+!
+hostname ASW2-STI
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$zHBB$YieP3dX2dtBp9qM2Ie1mH/
+!
+username Admin privilege 15 secret 5 $1$RPvw$382tzgJBPlT3hX.aPgEW3/
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone AST -4 0
+!
+!
+!
+!
+!
+ip arp inspection vlan 20
+!
+!
+!
+ip dhcp snooping vlan 20
+no ip dhcp snooping information option
+ip dhcp snooping
+no ip domain-lookup
+ip domain-name kora.com.do
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport access vlan 20
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.68e1
+ switchport port-security mac-address sticky 4eb4.2e9f.6d53
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/1
+ switchport access vlan 20
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 32fa.3b08.11d1
+ switchport port-security mac-address sticky 3e90.19ba.1d0a
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/2
+ description TRUNK-HACIA-DSW2-STI-E0/2
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface Ethernet0/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/0
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/1
+ description TRUNK-HACIA-DSW1-STI-E1/1
+ switchport trunk allowed vlan 20,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+ ip arp inspection trust
+ ip dhcp snooping trust
+!
+interface Ethernet1/2
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Vlan99
+ description ADMINISTRACION
+ ip address 172.16.47.5 255.255.255.224
+!
+ip default-gateway 172.16.47.1
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+ip ssh time-out 60
+ip ssh source-interface Vlan99
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ deny   any log
+!
+!
+ip radius source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location Santiago-KORA
+snmp-server contact Departamento-TI
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key 7 07242E5E4F3B18011E07185E54787D
+!
+!
+control-plane
+!
+banner motd ^CACCESO RESTRINGIDO - KORA^C
+!
+line con 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+!
+end
+

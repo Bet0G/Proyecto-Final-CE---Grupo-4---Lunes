@@ -1,0 +1,318 @@
+R-ROM#show running-config
+Building configuration...
+
+Current configuration : 5973 bytes
+!
+! No configuration change since last restart
+!
+version 15.7
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+service password-encryption
+!
+hostname R-ROM
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$l4mo$c8ByNjDMaNnuy4vSNiRba/
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+clock timezone AST -4 0
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+ip dhcp excluded-address 172.16.48.1 172.16.48.10
+ip dhcp excluded-address 172.16.49.1 172.16.49.10
+ip dhcp excluded-address 172.16.49.129
+ip dhcp excluded-address 172.16.49.161 172.16.49.164
+!
+ip dhcp pool ROM-OFICINA
+ network 172.16.48.0 255.255.255.0
+ default-router 172.16.48.1
+ dns-server 172.16.25.10
+ domain-name empresa.com.do
+ lease 7
+!
+ip dhcp pool ROM-VENTAS
+ network 172.16.49.0 255.255.255.128
+ default-router 172.16.49.1
+ dns-server 172.16.25.10
+ domain-name empresa.com.do
+ lease 7
+!
+ip dhcp pool ROM-TI
+ network 172.16.49.128 255.255.255.224
+ default-router 172.16.49.129
+ dns-server 172.16.25.10
+ domain-name empresa.com.do
+ lease 7
+!
+ip dhcp pool ROM-GESTION
+ network 172.16.49.160 255.255.255.240
+ default-router 172.16.49.161
+ dns-server 172.16.25.10
+ domain-name empresa.com.do
+ lease 7
+!
+!
+!
+no ip domain lookup
+ip domain name kora.com.do
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$61zR$zr8ziipvzty85v/3yt.bV0
+!
+redundancy
+!
+lldp run
+!
+!
+!
+!
+!
+!
+crypto isakmp policy 10
+ encr aes 256
+ authentication pre-share
+ group 14
+crypto isakmp key EnsaVPNROM2026 address 131.0.0.2
+!
+!
+crypto ipsec transform-set TS-ROM esp-aes 256 esp-sha-hmac
+ mode transport
+!
+crypto ipsec profile VPN-ROM
+ set transform-set TS-ROM
+!
+!
+!
+!
+!
+!
+!
+interface Tunnel1
+ description GRE-IPSEC-HACIA-HQ
+ ip address 172.16.255.6 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 7 052E081C20637D393F5747405D
+ ip ospf network point-to-point
+ ip ospf cost 10
+ tunnel source Serial1/0
+ tunnel destination 131.0.0.2
+ tunnel protection ipsec profile VPN-ROM
+!
+interface Ethernet0/0
+ description TRONCAL-HACIA-SW1-ROM
+ no ip address
+ duplex auto
+!
+interface Ethernet0/0.10
+ description VLAN10-OFICINA-GENERAL
+ encapsulation dot1Q 10
+ ip address 172.16.48.1 255.255.255.0
+ ip access-group ACL-ROM-OFICINA in
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface Ethernet0/0.20
+ description VLAN20-VENTAS
+ encapsulation dot1Q 20
+ ip address 172.16.49.1 255.255.255.128
+ ip access-group ACL-ROM-VENTAS in
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface Ethernet0/0.30
+ description VLAN30-TI
+ encapsulation dot1Q 30
+ ip address 172.16.49.129 255.255.255.224
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface Ethernet0/0.99
+ description VLAN99-GESTION
+ encapsulation dot1Q 99
+ ip address 172.16.49.161 255.255.255.240
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface Ethernet0/0.999
+ description VLAN-NATIVA
+ encapsulation dot1Q 999 native
+!
+interface Ethernet0/1
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet0/2
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Serial1/0
+ description WAN-HACIA-R-ISP-S3/0
+ ip address 131.0.0.14 255.255.255.252
+ ip nat outside
+ ip virtual-reassembly in
+ serial restart-delay 0
+!
+interface Serial1/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/2
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/3
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+router ospf 1
+ router-id 3.3.3.1
+ area 2 range 172.16.48.0 255.255.254.0
+ passive-interface default
+ no passive-interface Tunnel1
+ network 172.16.48.0 0.0.0.255 area 2
+ network 172.16.49.0 0.0.0.127 area 2
+ network 172.16.49.128 0.0.0.31 area 2
+ network 172.16.49.160 0.0.0.15 area 2
+ network 172.16.255.4 0.0.0.3 area 0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list NAT-ROM interface Serial1/0 overload
+ip route 0.0.0.0 0.0.0.0 131.0.0.13
+ip route 131.0.0.2 255.255.255.255 131.0.0.13
+ip ssh time-out 60
+ip ssh version 2
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.49.128 0.0.0.31
+ permit 172.16.49.160 0.0.0.15
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+!
+ip access-list extended ACL-ROM-OFICINA
+ permit udp any eq bootpc any eq bootps
+ deny   ip 172.16.48.0 0.0.0.255 172.16.49.160 0.0.0.15 log
+ deny   ip 172.16.48.0 0.0.0.255 172.16.49.128 0.0.0.31 log
+ permit ip 172.16.48.0 0.0.0.255 any
+ip access-list extended ACL-ROM-VENTAS
+ permit udp any eq bootpc any eq bootps
+ deny   ip 172.16.49.0 0.0.0.127 172.16.49.160 0.0.0.15 log
+ deny   ip 172.16.49.0 0.0.0.127 172.16.49.128 0.0.0.31 log
+ permit ip 172.16.49.0 0.0.0.127 any
+ip access-list extended NAT-ROM
+ deny   ip 172.16.48.0 0.0.1.255 172.16.0.0 0.0.255.255
+ permit ip 172.16.48.0 0.0.1.255 any
+!
+ip radius source-interface Ethernet0/0.99
+logging source-interface Ethernet0/0.99
+logging host 172.16.25.15
+ipv6 ioam timestamp
+!
+snmp-server community EnsaMonitor2026 RO ACL-SNMP
+snmp-server location LA-ROMANA
+snmp-server host 172.16.25.15 version 2c EnsaMonitor2026
+!
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key 7 062D00334D7C081D0C0201595C567C
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+banner motd ^CACCESO EXCLUSIVO A PERSONAL AUTORIZADO^C
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ logging synchronous
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+end
+
+R-ROM#

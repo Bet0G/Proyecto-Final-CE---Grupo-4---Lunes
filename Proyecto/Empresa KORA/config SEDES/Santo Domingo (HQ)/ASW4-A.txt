@@ -1,0 +1,196 @@
+ASW4-A#show running-config
+Building configuration...
+
+Current configuration : 3563 bytes
+!
+! Last configuration change at 02:02:16 UTC Mon Dec 7 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname ASW4-A
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$2QBK$MyfR/RZ6R8Zh3SnXcsKwH0
+!
+username Admin privilege 15 secret 5 $1$HDVh$WjxJUnpPDHna9USyDtpBO1
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+aaa authorization exec VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name kora.com.do
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport access vlan 30
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.681f
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/1
+ switchport access vlan 30
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6820
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/2
+ description DSW-REDUNDANTE
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet0/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/0
+!
+interface Ethernet1/1
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/2
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/0
+!
+interface Ethernet2/1
+!
+interface Ethernet2/2
+ description DSW-PRINCIPAL
+ switchport trunk allowed vlan 30,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet2/3
+!
+interface Vlan99
+ ip address 172.16.25.71 255.255.255.192
+!
+ip default-gateway 172.16.25.65
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh source-interface Vlan99
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+!
+!
+ip radius source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location SantoDomingo-KORA
+snmp-server contact Departamento-TI
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key KoraRadius2026
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ authorization exec VTY
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+!
+end

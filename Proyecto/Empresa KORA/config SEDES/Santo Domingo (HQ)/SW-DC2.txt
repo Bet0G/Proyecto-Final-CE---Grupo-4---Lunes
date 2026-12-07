@@ -1,0 +1,259 @@
+SW-DC2#show running-config
+Building configuration...
+
+Current configuration : 5200 bytes
+!
+! Last configuration change at 02:03:50 UTC Mon Dec 7 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname SW-DC2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$b6NE$V/eWWziUvZLz2y9xhLFBk0
+!
+username Admin privilege 15 secret 5 $1$a0q8$kXPcSiI4pSFXt8x/RGtyg/
+aaa new-model
+!
+!
+aaa authentication login CONSOLA local
+aaa authentication login VTY group radius local
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name kora.com.do
+ip cef
+no ipv6 cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+lldp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Port-channel2
+ description LACP-DC
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet0/0
+ description SERVER-MAIL
+ switchport access vlan 60
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 0050.7966.6808
+ switchport port-security mac-address sticky 5000.015a.0001
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/1
+ description SERVER-RADIUS-NFS
+ switchport access vlan 60
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 5000.015b.0001
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/2
+ description SERVER-SYSLOG-NTP-SNMP-TFTP
+ switchport access vlan 60
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 5000.015c.0001
+ switchport port-security
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/3
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/0
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/1
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/2
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet1/3
+ switchport access vlan 666
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/0
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/1
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/2
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet2/3
+ description DSW2-HQ
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Ethernet3/0
+ switchport access vlan 666
+ switchport mode access
+ switchport nonegotiate
+ shutdown
+!
+interface Ethernet3/1
+ description LACP-DC
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface Ethernet3/2
+ description LACP-DC
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface Ethernet3/3
+ description LACP-DC
+ switchport trunk allowed vlan 60,99,999
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+ channel-group 2 mode active
+!
+interface Vlan99
+ ip address 172.16.25.75 255.255.255.192
+!
+ip default-gateway 172.16.25.65
+ip forward-protocol nd
+!
+ip http server
+ip http secure-server
+!
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard ACL-SNMP
+ permit 172.16.25.15
+ deny   any
+ip access-list standard ACL-VTY
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+!
+!
+ip radius source-interface Vlan99
+logging host 172.16.25.15
+!
+!
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+snmp-server location SantoDomingo-KORA
+snmp-server contact Departamento-TI
+!
+!
+radius server RADIUS-KORA
+ address ipv4 172.16.25.14 auth-port 1812 acct-port 1813
+ key KoraRadius2026
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 5 0
+ logging synchronous
+ login authentication CONSOLA
+line aux 0
+line vty 0 4
+ access-class ACL-VTY in
+ exec-timeout 5 0
+ login authentication VTY
+ transport input ssh
+!
+ntp server 172.16.25.15
+!
+!
+end
