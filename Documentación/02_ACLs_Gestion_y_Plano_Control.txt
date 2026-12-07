@@ -1,0 +1,65 @@
+! ============================================================================
+! KORA (kora.com.do) - LISTAS DE CONTROL DE ACCESO DEL PLANO DE CONTROL
+! Archivo: 02_ACLs_Gestion_y_Plano_Control.txt
+! Descripción: Protección de líneas VTY (SSHv2) y agente de monitoreo SNMP
+! ============================================================================
+
+! ----------------------------------------------------------------------------
+! 1. ACL-VTY (Sede Central Santo Domingo y Sucursal Santiago)
+!    Permite administración SSH solo desde TI y Gestión de HQ y STI.
+! ----------------------------------------------------------------------------
+ip access-list standard ACL-VTY
+ remark --- Subredes autorizadas de TI y Gestion (HQ y Santiago) ---
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+
+! ----------------------------------------------------------------------------
+! 2. ACL-VTY (Sucursal La Romana: R-ROM, SW1-ROM, ASW1-ROM, ASW2-ROM)
+!    Incluye los bloques locales de TI (172.16.49.128/27) y Gestion (.160/28).
+! ----------------------------------------------------------------------------
+ip access-list standard ACL-VTY
+ remark --- Subredes autorizadas de TI y Gestion (ROM, HQ y STI) ---
+ permit 172.16.49.128 0.0.0.31
+ permit 172.16.49.160 0.0.0.15
+ permit 172.16.24.0 0.0.0.255
+ permit 172.16.25.64 0.0.0.63
+ permit 172.16.46.0 0.0.0.255
+ permit 172.16.47.0 0.0.0.31
+ deny   any log
+
+! ----------------------------------------------------------------------------
+! 3. Aplicación en Líneas Virtuales (Todos los equipos Kora)
+! ----------------------------------------------------------------------------
+line vty 0 4
+ access-class ACL-VTY in
+ transport input ssh
+ exec-timeout 5 0
+
+! ----------------------------------------------------------------------------
+! 4. ACL-VTY-ISP (Router Perimetral ISP)
+!    Solo permite conexiones desde las IP publicas de borde de Kora.
+! ----------------------------------------------------------------------------
+ip access-list standard ACL-VTY-ISP
+ permit host 131.0.0.2
+ permit host 131.0.0.10
+ permit host 131.0.0.14
+ deny   any log
+
+line vty 0 4
+ access-class ACL-VTY-ISP in
+ transport input ssh
+
+! ----------------------------------------------------------------------------
+! 5. ACL-SNMP (Proteccion del Servicio SNMPv2c en toda la red)
+!    Solo el servidor ADMIN (172.16.25.15) puede realizar polling SNMP.
+! ----------------------------------------------------------------------------
+ip access-list standard ACL-SNMP
+ remark --- Servidor Central de Monitoreo (NTP/Syslog/SNMP/TFTP) ---
+ permit host 172.16.25.15
+ deny   any
+
+snmp-server community KoraMonitor2026 RO ACL-SNMP
+! (Nota: En R-ROM se utiliza la comunidad EnsaMonitor2026 RO ACL-SNMP)
